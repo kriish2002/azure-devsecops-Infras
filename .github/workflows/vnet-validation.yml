@@ -1,0 +1,22 @@
+name: VNet module validation
+on:
+  pull_request:
+    paths:
+      - 'terraform/modules/azurerm_virtual_network/**'
+      - '.github/workflows/vnet-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: terraform/modules/azurerm_virtual_network
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.9.8'
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate

@@ -35,4 +35,12 @@ variable "vnets" {
     ])
     error_message = "Each virtual network requires at least one valid CIDR address space."
   }
+
+  validation {
+    condition = alltrue([
+      for vnet in values(var.vnets) :
+      length(distinct(vnet.address_space)) == length(vnet.address_space)
+    ])
+    error_message = "Each virtual network address space must contain unique CIDRs."
+  }
 }

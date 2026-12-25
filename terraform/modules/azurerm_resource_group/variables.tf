@@ -13,4 +13,10 @@ variable "resource_groups" {
     ])
     error_message = "Each resource group requires a name and location."
   }
+  validation {
+    condition = length(distinct([
+      for rg in values(var.resource_groups) : lower(trimspace(rg.name))
+    ])) == length(var.resource_groups)
+    error_message = "Resource group names must be unique, ignoring case."
+  }
 }

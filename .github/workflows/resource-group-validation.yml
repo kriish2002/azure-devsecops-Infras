@@ -19,3 +19,4 @@ jobs:
       - run: terraform fmt -check
       - run: terraform init -backend=false -input=false
       - run: terraform validate
+      - run: terraform test -no-color
